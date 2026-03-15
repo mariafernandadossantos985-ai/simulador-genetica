@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>SESI - Genética e Binômio de Newton</title>
+    <style>
+        body { font-family: sans-serif; background: #f4f4f9; padding: 20px; line-height: 1.6; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        h1, h2 { color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+        .input-group { margin: 15px 0; }
+        input { padding: 8px; width: 100px; border: 1px solid #ccc; border-radius: 4px; }
+        button { padding: 10px 20px; background: #27ae60; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #219150; }
+        #resultado { margin-top: 20px; background: #e8f6ef; padding: 15px; border-radius: 5px; }
+        pre { background: #2d3436; color: #dfe6e9; padding: 15px; border-radius: 5px; overflow-x: auto; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Genética e Binômio de Newton</h1>
+    <p><strong>Tema:</strong> Probabilidades na prole através da expansão binomial.</p>
+
+    <section>
+        <h2>Simulador de Probabilidades</h2>
+        <div class="input-group">
+            <label>Número total de filhos (n): </label>
+            <input type="number" id="filhos" value="4" min="1">
+        </div>
+        <div class="input-group">
+            <label>Probabilidade do gene (ex: 0.75 para 75%): </label>
+            <input type="number" id="prob" value="0.75" step="0.01" max="1">
+        </div>
+        <button onclick="calcular()">Calcular Probabilidades</button>
+
+        <div id="resultado">
+            <em>O resultado aparecerá aqui...</em>
+        </div>
+    </section>
+
+    <section style="margin-top: 40px;">
+        <h2>Código-Fonte (Lógica do Programa)</h2>
+        <p>Abaixo está a lógica utilizada para realizar os cálculos baseada na fórmula do termo geral:</p>
+        <pre>
+P(k) = C(n, k) * p^k * q^(n-k)
+
+Onde:
+n = Total de filhos
+k = Sucessos desejados
+p = Chance do gene
+q = 1 - p (Chance oposta)
+        </pre>
+    </section>
+</div>
+
+<script>
+    // Função para calcular a combinação C(n, k) - Triângulo de Pascal
+    function combinacao(n, k) {
+        if (k == 0 || k == n) return 1;
+        if (k > n) return 0;
+        let res = 1;
+        for (let i = 1; i <= k; i++) {
+            res = res * (n - i + 1) / i;
+        }
+        return Math.round(res);
+    }
+
+    function calcular() {
+        const n = parseInt(document.getElementById('filhos').value);
+        const p = parseFloat(document.getElementById('prob').value);
+        const q = 1 - p;
+        const resDiv = document.getElementById('resultado');
+        
+        let html = "<ul>";
+        
+        for (let k = 0; k <= n; k++) {
+            let comb = combinacao(n, k);
+            let probTotal = comb * Math.pow(p, k) * Math.pow(q, n - k);
+            let porcentagem = (probTotal * 100).toFixed(2);
+            
+            html += `<li><strong>${k} filho(s)</strong> com a característica: <strong>${porcentagem}%</strong> (C=${comb})</li>`;
+        }
+        
+        html += "</ul>";
+        resDiv.innerHTML = html;
+    }
+</script>
+
+</body>
+</html>
